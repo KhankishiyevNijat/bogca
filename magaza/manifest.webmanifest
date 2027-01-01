@@ -1,0 +1,1 @@
+{"name": "Tutdum Mağaza", "short_name": "T. Mağaza", "lang": "az", "start_url": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#0d0d0c", "icons": [{"src": "../icon-m192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "../icon-m512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
