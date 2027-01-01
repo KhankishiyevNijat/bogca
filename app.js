@@ -92,7 +92,7 @@ function stage(){const b=bag(S.at);$('al2').hidden=true;$('now').hidden=true;if(
  odo(p.toFixed(2).replace('.',','));const pk=b.id+p;if(lastP&&lastP!==pk&&lastP.startsWith(b.id))buzz(8);lastP=pk;
  $('st1').textContent=b.n;$('st2').textContent=`${s.n}, ${dl(s)||s.r}. ${o?b.left+' qalıb':why(b)}`;
  const wait=pk0&&o&&t>T()&&t<b.e&&p<pn,al=S.alerts.find(a=>a.id===b.id);
- $('cta').textContent=o?`${pk0?'İndi götür':'Götür'}, ${m2(pn)}`:tom(b)?`Sabaha ayır, ${m2(b.p0)}`:b.left<1&&T()<b.e?'Boşalsa, mənə yaz':'Bax';
+ $('cta').textContent=o?`${pk0?'İndi tut':'Tut'}, ${m2(pn)}`:tom(b)?`Sabaha ayır, ${m2(b.p0)}`:b.left<1&&T()<b.e?'Boşalsa, mənə yaz':'Bax';
  $('al2').hidden=!wait;if(wait){const on=al&&al.p===p;$('al2').textContent=on?'Yazacağıq':`${m2(p)} olanda yaz`;$('al2').setAttribute('aria-pressed',!!on)}
  $('now').hidden=!pk0;
  $('clk').textContent=pk0?t>=b.e?`${hm(t)}, götürmə bitib`:t>T()?p<pn?`${hm(t)}, qalsa ${m2(pn-p)} ucuz`:`${hm(t)}, qiymət eynidir`:`${hm(t)}, bu saat keçib`:`${isReal()?'İndi':'Sınaq saatı'} ${hm(t)}`+(o?n?`, ${hm(n)}-da ${m2(price(b,n))} olacaq`:', ən aşağı qiymət':'');
@@ -134,7 +134,7 @@ const W=['NAR','ƏNCİR','HEYVA','PÜSTƏ','BADAM','ZOĞAL','ALÇA'],norm=s=>Str
 function reserve(){const b=bag(cur),n=qty+(hang?1:0);if(!b||(tm?!tom(b)||n>b.tl:!live(b)||n>b.left)){toast('Bu say artıq yoxdur');return sheet()}const t=tm;
  let code;do code=W[Math.random()*W.length|0]+' '+(100+Math.random()*900|0);while(S.orders.some(o=>o.code===code));
  if(t)b.tl-=n;else b.left-=n;S.orders.unshift({f:t?tmrw():today(),id:nid(),bag:b.id,s:b.s,n:b.n,c:b.c,qty,hang,p:t?b.p0:price(b),v:b.v,e:b.e,code,day:today(),st:'on',who:S.name});peek=null;if(!t)S.alerts=S.alerts.filter(x=>x.id!==b.id);buzz([12,40,20]);
- save();$('sh').close();location.hash='sifaris';draw();toast(t?'Sabah üçün sənindir':'Sənindir. Qiymət sabitləndi')}
+ save();$('sh').close();location.hash='sifaris';draw();toast(t?'Tutdum! Sabah üçün sənindir':'Tutdum! Qiymət sabitləndi')}
 
 /* sifarişlər */
 const ST={on:'Gözləyir',done:'Götürülüb',cancel:'Ləğv etmisən',shop:'Mağaza ləğv edib',late:'Götürülməyib'};
@@ -232,7 +232,7 @@ const zb=f=>{const p=ll(mp.x,mp.y-($('mc').hidden?0:70/mp.z));fly(...p,Math.max(
 const TIP=[['b2','Şirniyyat evi'],['b7','Kofe şop'],['b1','Çörəkçi'],['b8','Hazır yemək'],['b9','Suşi'],['b10','Pizza'],['b11','Sendviç, salat'],['b12','Tantuni'],['b3','Xəmir işi'],['b4','Meyvə']];
 let G=null;
 const gord=()=>S.orders.find(o=>o.bag===G.b);
-const GS=[()=>{const b=bag(G.b);return ['Müştəri bunu görür','Aşağıdakı xətti çək: axşam irəliləyir, qiymət düşür.','ev']},()=>['İndi müştəri olaq','“Götür” bas, sonra düyməni sağa sürüşdür.','ev'],()=>['Müştəri bu kodla gəlir',`Kod: ${gord()?.code||''}. Onu kassada göstərir.`,'sifaris'],()=>gord()?.st==='done'?['Hazırdır, satıldı',`Bu boğçadan sənə ${m2(tot(gord())*(1-FEE))} qalır.`,'magaza']:['Bu, sənin ekranındır','Kod yazılıb. “Yoxla” bas.','magaza'],()=>['Ayda nə edir?','Rəqəmləri öz mağazana görə dəyiş.','qosul']];
+const GS=[()=>{const b=bag(G.b);return ['Müştəri bunu görür','Aşağıdakı xətti çək: axşam irəliləyir, qiymət düşür.','ev']},()=>['İndi müştəri olaq','“Tut” bas, sonra düyməni sağa sürüşdür.','ev'],()=>['Müştəri bu kodla gəlir',`Kod: ${gord()?.code||''}. Onu kassada göstərir.`,'sifaris'],()=>gord()?.st==='done'?['Hazırdır, satıldı',`Bu boğçadan sənə ${m2(tot(gord())*(1-FEE))} qalır.`,'magaza']:['Bu, sənin ekranındır','Kod yazılıb. “Yoxla” bas.','magaza'],()=>['Ayda nə edir?','Rəqəmləri öz mağazana görə dəyiş.','qosul']];
 function guide(){const e=$('gd');if(!DEMO)return;const on=G&&!$('dm').open;e.hidden=!on;document.body.toggleAttribute('data-gd',!!on);if(!on)return;const [a,b]=GS[G.i]();$('gt').textContent=a;$('gp').textContent=b;$('gn').textContent=`${G.i+1}/5`;$('gx').textContent=G.i===4?'Bitir':'Növbəti'}
 function gstep(i){G.i=i;const b=bag(G.b),go=v=>{if(view()===v)draw();else location.hash=v};
  if(i<2){S.at=G.b;S.dd=0;save();peek=null;go('ev');setTimeout(()=>{S.at=G.b;jump(false);stage()},60)}

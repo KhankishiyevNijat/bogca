@@ -1,4 +1,4 @@
-# Boğça
+# Tutdum
 
 Mağazaların günün sonunda qalan yeməyi üçün sayt. Axşam irəlilədikcə qiymət düşür.
 

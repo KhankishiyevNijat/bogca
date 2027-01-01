@@ -200,6 +200,7 @@ body[data-gd] #tab{display:none}body[data-gd] #toast{top:14px}
 @media(min-width:900px){#dm .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}#dm .tile{aspect-ratio:.8}}
 #price.w5{font-size:min(31vw,27svh,330px);padding-top:.12em}#dm .tile{aspect-ratio:.76}#dm .tile .v{bottom:-3%}#qosul .stp b{font-size:17px;white-space:nowrap}
 @media(max-width:899px) and (max-height:740px){#price.w5{font-size:min(28vw,22svh)}}
+.wd{width:118px}
 
 /* sayt hissələri */
 #how{padding-block:72px 14px}.how{display:grid;gap:10px;margin-top:24px}.how>div{background:var(--c);border-radius:28px;padding:22px;min-height:190px;position:relative;overflow:hidden;isolation:isolate}
