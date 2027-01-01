@@ -23,7 +23,7 @@ const BAGS=[
  {id:'b4',s:'s4',img:'s4',n:'Bazar sonu',c:'meyve',d:'Təxminən 2 kq: nar, alma, banan, limon, kivi',a:'',v:9,p0:4.5,p1:2.5,e:1200,q:8,items:{na:2,al:3,ba:1,li:2,ki:2},hist:H(['al','al','na','ki','li'],['ba','ba','al','na'],['na','na','li','ki','ki'])},
  {id:'b5',s:'s5',img:'s5',n:'Vitrin boğçası',c:'kafe',d:'4 kruassan, 2 fındıqlı, 1 darçınlı',a:'buğda, süd, yumurta, qoz-fındıq',v:16.8,p0:8,p1:5.2,e:1290,q:3,items:{cr:4,p1:2,p3:1},hist:H(['cr','cr','cr','p1'],['p1','p1','cr','p3'],['cr','cr','p3','p3'])},
  {id:'b6',s:'s6',img:'s6',n:'Səhərə bulka',c:'corek',d:'2 duzlu, 2 ağ, südlü və kənd çörəyi',a:'buğda, süd',v:6.4,p0:3.2,p1:1.9,e:1275,q:7,items:{b2:2,b7:2,b4:1,b6:1},hist:H(['b7','b7','b7','b2','b4'],['b6','b2','b2','b7'],['b4','b4','b7','b2'])},
- {id:'b7',s:'s7',img:'k1',n:'Cheesecake boğçası',c:'kafe',d:'Cheesecake dilimi, brauni, peçenye',a:'buğda, süd, yumurta, qoz-fındıq',v:14,p0:7,p1:4.5,e:1290,q:4,w:'Bu gün ye, qalanı soyuducuda saxla',items:{c1:1,c2:1,c3:1},hist:H(['c1','c4','c2'],['c3','c4','c2'],['c1','c3'])},
+ {id:'b7',s:'s7',img:'k7',n:'Cheesecake boğçası',c:'kafe',d:'Cheesecake dilimi, brauni, peçenye',a:'buğda, süd, yumurta, qoz-fındıq',v:14,p0:7,p1:4.5,e:1290,q:4,w:'Bu gün ye, qalanı soyuducuda saxla',items:{c1:1,c2:1,c3:1},hist:H(['c1','c4','c2'],['c3','c4','c2'],['c1','c3'])},
  {id:'b8',s:'s8',img:'k4',n:'Ev yeməyi',c:'hazir',d:'Plov, dolma, kotlet və kartof: 3 qutu',a:'süd, yumurta, buğda, qoz-fındıq',v:18,p0:9,p1:6,e:1260,q:5,w:'Bu gün ye, qalanı soyuducuda saxla',items:{h1:1,h2:1},hist:H(['h1','h1','h2'],['h2','h2','h1'],['h1','h2'])},
  {id:'b9',s:'s9',img:'k2',n:'Suşi boğçası',c:'sushi',d:'14 rol: Kaliforniya, avokado, bişmiş krevet',a:'balıq, xərçəngkimilər, soya, küncüt, buğda',v:20,p0:10,p1:7,e:1290,q:3,w:'Bu axşam ye, sabaha saxlama',items:{u1:3,u2:2},hist:H(['u1','u1','u2','u2'],['u2','u2','u1'],['u1','u1','u2'])},
  {id:'b10',s:'s10',img:'k3',n:'Pizza dilimləri',c:'pizza',d:'5 dilim: marqarita, göbələkli, kolbasalı',a:'buğda, süd',v:7.5,p0:4,p1:2.5,e:1290,q:6,w:'Bu gün ye, qalanı soyuducuda saxla',items:{z1:3,z2:2},hist:H(['z1','z1','z2','z2'],['z2','z2','z1'],['z1','z1','z1','z2'])},
@@ -35,11 +35,11 @@ const RC={'Binəqədi':[40.427,49.836],'Nəsimi':[40.386,49.838],'Nərimanov':[4
 // 1 boğça = 1 kq yemək (Mérieux NutriSciences | Blonk, 2024)
 const CO2=2.7,SU=810;
 const KEY=DEMO?'bogca-demo-1':'bogca-v1';
-const fresh=()=>({v:7,off:0,day:today(),me:null,dd:0,clock:null,shops:SHOPS.map(s=>({...s})),bags:BAGS.map(b=>({...b,left:b.q,tq:TQ[b.id]||0,tl:TQ[b.id]||0,on:true,rep:true})),orders:[],hung:{s1:2,s3:1},fav:[],alg:[],alerts:[],waitl:[],notes:[],n1:true,n2:true,name:'',shop:'s1',cat:'',ray:'',q:'',sort:'end',at:'b1',edit:'',dr:null,jd:{c:6},ca:10,cb:4});
+const fresh=()=>({v:8,off:0,day:today(),me:null,dd:0,clock:null,shops:SHOPS.map(s=>({...s})),bags:BAGS.map(b=>({...b,left:b.q,tq:TQ[b.id]||0,tl:TQ[b.id]||0,on:true,rep:true})),orders:[],hung:{s1:2,s3:1},fav:[],alg:[],alerts:[],waitl:[],notes:[],n1:true,n2:true,name:'',shop:'s1',cat:'',ray:'',q:'',sort:'end',at:'b1',edit:'',dr:null,jd:{c:6},ca:10,cb:4});
 let S,intro=null,peek=null,tm=false;
 function migrate(o){const f=fresh();if(!o)return f;const s={...f,...o};if(!(o.v>=3)){s.shops=[...f.shops.map(n=>{const p=(o.shops||[]).find(x=>x.id===n.id);return p?{...n,st:p.st}:n}),...(o.shops||[]).filter(x=>!f.shops.some(n=>n.id===x.id))];s.bags=[...f.bags,...(o.bags||[]).filter(b=>!f.bags.some(n=>n.id===b.id)).map(b=>({...b,items:b.items||{}}))];s.dr=null;s.edit=''}if(!(o.v>=4))s.clock=null;if(!(o.v>=5)){s.shops=s.shops.map(x=>{const n=SHOPS.find(y=>y.id===x.id);return n?{...x,la:n.la,lo:n.lo}:x});s.bags=s.bags.map(b=>({...b,tq:TQ[b.id]||0,tl:TQ[b.id]||0}))}
  if(!(o.v>=6)){s.v=6;s.shops=[...s.shops,...f.shops.filter(n=>!s.shops.some(x=>x.id===n.id))];s.bags=[...s.bags,...f.bags.filter(n=>!s.bags.some(x=>x.id===n.id))]}
- if(!(o.v>=7)){s.v=7;s.bags=s.bags.map(b=>{const n=['b7','b9','b10','b12'].includes(b.id)&&f.bags.find(x=>x.id===b.id);return n?{...b,d:n.d,v:n.v,p0:n.p0,p1:n.p1,items:n.items,hist:n.hist}:b})}
+ if(!(o.v>=8)){s.v=8;s.bags=s.bags.map(b=>{const n=['b7','b9','b10','b12'].includes(b.id)&&f.bags.find(x=>x.id===b.id);return n?{...b,img:n.img,d:n.d,v:n.v,p0:n.p0,p1:n.p1,items:n.items,hist:n.hist}:b})}
  s.alerts=(s.alerts||[]).map(a=>a.id?a:{id:a,p:(s.bags.find(b=>b.id===a)||{}).p1}).filter(a=>a.p>0);
  s.shops=s.shops.map(x=>({...x,c:TH[x.c]?x.c:0}));if(!s.shops.some(x=>x.id===s.shop))s.shop=s.shops[0].id;return s}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
